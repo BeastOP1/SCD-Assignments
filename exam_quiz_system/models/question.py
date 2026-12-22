@@ -1,8 +1,26 @@
-"""Question types that know how to check their own answers."""
+
 
 import string
 from abc import ABC, abstractmethod
-from typing import List
+from typing import Any, Dict, List, Optional
+
+from exceptions.custom_exceptions import InvalidQuestionError
+
+DIFFICULTIES = ("easy", "medium", "hard")
+
+
+def _require_text(value: Any, name: str) -> str:
+    """Return the trimmed text, or raise an error if it is blank."""
+    if not isinstance(value, str) or not value.strip():
+        raise InvalidQuestionError(f"The {name} cannot be empty.")
+    return value.strip()
+
+
+def _require_text_list(values: Any, name: str) -> List[str]:
+    """Return a list of trimmed texts, or raise an error."""
+    if not isinstance(values, (list, tuple)):
+        raise InvalidQuestionError(f"The {name}s must be a list.")
+    return [_require_text(value, name) for value in values]
 
 
 class Question(ABC):
@@ -12,17 +30,32 @@ class Question(ABC):
         question_id: Unique identifier of the question.
         text: The question shown to the student.
         topic: Name of the topic the question belongs to.
+        subject: Name of the subject the topic belongs to.
         difficulty: "easy", "medium" or "hard".
         explanation: Optional note explaining the correct answer.
+        tags: Optional keywords.
+
+    Raises:
+        InvalidQuestionError: If any value is not valid.
     """
 
+    type_name = ""
+
     def __init__(self, question_id: str, text: str, topic: str,
-                 difficulty: str = "medium", explanation: str = ""):
-        self._question_id = question_id
-        self._text = text
-        self._topic = topic
+                 subject: str = "General", difficulty: str = "medium",
+                 explanation: str = "", tags: Optional[List[str]] = None):
+        self._question_id = _require_text(question_id, "question ID")
+        self._text = _require_text(text, "question text")
+        self._topic = _require_text(topic, "topic")
+        self._subject = _require_text(subject, "subject")
+        if difficulty not in DIFFICULTIES:
+            raise InvalidQuestionError(
+                f"Difficulty must be one of: {', '.join(DIFFICULTIES)}.")
         self._difficulty = difficulty
-        self._explanation = explanation
+        if not isinstance(explanation, str):
+            raise InvalidQuestionError("The explanation must be text.")
+        self._explanation = explanation.strip()
+        self._tags = _require_text_list(tags or [], "tag")
 
     @property
     def question_id(self) -> str:
@@ -40,6 +73,16 @@ class Question(ABC):
         return self._topic
 
     @property
+    def subject(self) -> str:
+        """Name of the subject the topic belongs to."""
+        return self._subject
+
+    @property
+    def tags(self) -> List[str]:
+        """Copy of the keywords."""
+        return list(self._tags)
+
+    @property
     def difficulty(self) -> str:
         """Difficulty level of the question."""
         return self._difficulty
@@ -53,6 +96,24 @@ class Question(ABC):
     def choices(self) -> List[str]:
         """Answer choices to display; empty if there are none."""
         return []
+
+    def to_dict(self) -> Dict[str, Any]:
+        """Return the question as plain data, including its type."""
+        return {
+            "id": self._question_id,
+            "type": self.type_name,
+            "text": self._text,
+            "subject": self._subject,
+            "topic": self._topic,
+            "difficulty": self._difficulty,
+            "tags": self.tags,
+            "explanation": self._explanation,
+            **self._answer_data(),
+        }
+
+    @abstractmethod
+    def _answer_data(self) -> Dict[str, Any]:
+        """Return the fields that only this question type has."""
 
     @property
     @abstractmethod
@@ -76,11 +137,23 @@ class Question(ABC):
 class MCQQuestion(Question):
     """Multiple-choice question answered with an option letter."""
 
+    type_name = "mcq"
+
     def __init__(self, question_id: str, text: str, topic: str,
                  options: List[str], correct_index: int, **details):
         super().__init__(question_id, text, topic, **details)
-        self._options = list(options)
+        self._options = _require_text_list(options, "option")
+        if not 2 <= len(self._options) <= len(string.ascii_uppercase):
+            raise InvalidQuestionError("An MCQ needs 2 to 26 options.")
+        if type(correct_index) is not int or not (
+                0 <= correct_index < len(self._options)):
+            raise InvalidQuestionError(
+                "The correct answer must be one of the options.")
         self._correct_index = correct_index
+
+    def _answer_data(self) -> Dict[str, Any]:
+        return {"options": list(self._options),
+                "correct_index": self._correct_index}
 
     @property
     def _letters(self) -> str:
@@ -109,13 +182,19 @@ class MCQQuestion(Question):
 class TrueFalseQuestion(Question):
     """Statement the student marks as true or false."""
 
+    type_name = "true_false"
     _TRUE_ANSWERS = ("t", "true")
     _FALSE_ANSWERS = ("f", "false")
 
     def __init__(self, question_id: str, text: str, topic: str,
                  is_true: bool, **details):
         super().__init__(question_id, text, topic, **details)
+        if not isinstance(is_true, bool):
+            raise InvalidQuestionError("The answer must be true or false.")
         self._is_true = is_true
+
+    def _answer_data(self) -> Dict[str, Any]:
+        return {"is_true": self._is_true}
 
     @property
     def correct_answer(self) -> str:
@@ -138,10 +217,18 @@ class TrueFalseQuestion(Question):
 class ShortAnswerQuestion(Question):
     """Question answered in words; several answers may be accepted."""
 
+    type_name = "short_answer"
+
     def __init__(self, question_id: str, text: str, topic: str,
                  accepted_answers: List[str], **details):
         super().__init__(question_id, text, topic, **details)
-        self._accepted_answers = list(accepted_answers)
+        self._accepted_answers = _require_text_list(
+            accepted_answers, "accepted answer")
+        if not self._accepted_answers:
+            raise InvalidQuestionError("Add at least one accepted answer.")
+
+    def _answer_data(self) -> Dict[str, Any]:
+        return {"accepted_answers": list(self._accepted_answers)}
 
     @staticmethod
     def _normalize(answer: str) -> str:
