@@ -1,0 +1,137 @@
+[
+  {
+    "id": "Q1",
+    "type": "mcq",
+    "text": "Which keyword defines a function in Python?",
+    "subject": "Programming",
+    "topic": "Python",
+    "difficulty": "easy",
+    "tags": [],
+    "explanation": "",
+    "options": [
+      "func",
+      "def",
+      "function",
+      "lambda"
+    ],
+    "correct_index": 1
+  },
+  {
+    "id": "Q2",
+    "type": "mcq",
+    "text": "Which data type stores key-value pairs?",
+    "subject": "Programming",
+    "topic": "Python",
+    "difficulty": "easy",
+    "tags": [],
+    "explanation": "",
+    "options": [
+      "list",
+      "tuple",
+      "dict",
+      "set"
+    ],
+    "correct_index": 2
+  },
+  {
+    "id": "Q3",
+    "type": "mcq",
+    "text": "What does the Single Responsibility Principle say?",
+    "subject": "Software Construction",
+    "topic": "Design",
+    "difficulty": "medium",
+    "tags": [],
+    "explanation": "",
+    "options": [
+      "A class should have one reason to change",
+      "A class should have one method",
+      "A program should have one class",
+      "A function should have one line"
+    ],
+    "correct_index": 0
+  },
+  {
+    "id": "Q4",
+    "type": "mcq",
+    "text": "Which Git command records staged changes?",
+    "subject": "Software Construction",
+    "topic": "Git",
+    "difficulty": "easy",
+    "tags": [],
+    "explanation": "",
+    "options": [
+      "git add",
+      "git push",
+      "git status",
+      "git commit"
+    ],
+    "correct_index": 3
+  },
+  {
+    "id": "Q5",
+    "type": "mcq",
+    "text": "What is refactoring?",
+    "subject": "Software Construction",
+    "topic": "Code Quality",
+    "difficulty": "medium",
+    "tags": [],
+    "explanation": "",
+    "options": [
+      "Adding new features",
+      "Rewriting a program from scratch",
+      "Improving code structure without changing behaviour",
+      "Fixing syntax errors"
+    ],
+    "correct_index": 2
+  },
+  {
+    "id": "Q6",
+    "type": "true_false",
+    "text": "An abstract class with abstract methods can be instantiated.",
+    "subject": "Software Construction",
+    "topic": "Design",
+    "difficulty": "medium",
+    "tags": [],
+    "explanation": "Python raises a TypeError until every abstract method is implemented.",
+    "is_true": false
+  },
+  {
+    "id": "Q7",
+    "type": "true_false",
+    "text": "A Python tuple can be changed after it is created.",
+    "subject": "Programming",
+    "topic": "Python",
+    "difficulty": "easy",
+    "tags": [],
+    "explanation": "Tuples are immutable; use a list instead.",
+    "is_true": false
+  },
+  {
+    "id": "Q8",
+    "type": "short_answer",
+    "text": "Which Python keyword raises an exception?",
+    "subject": "Programming",
+    "topic": "Python",
+    "difficulty": "medium",
+    "tags": [],
+    "explanation": "",
+    "accepted_answers": [
+      "raise"
+    ]
+  },
+  {
+    "id": "Q9",
+    "type": "short_answer",
+    "text": "What is the term for repeated code that should be removed?",
+    "subject": "Software Construction",
+    "topic": "Code Quality",
+    "difficulty": "medium",
+    "tags": [],
+    "explanation": "It breaks the DRY principle: Don't Repeat Yourself.",
+    "accepted_answers": [
+      "duplicate code",
+      "duplicated code",
+      "duplication"
+    ]
+  }
+]

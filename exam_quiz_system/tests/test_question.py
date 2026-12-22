@@ -2,8 +2,9 @@
 
 import pytest
 
-from exam_quiz_system.data.sample_questions import SAMPLE_QUESTIONS
-from exam_quiz_system.models.question import Question, TrueFalseQuestion
+from exceptions.custom_exceptions import InvalidQuestionError
+from models.question import Question, TrueFalseQuestion
+from models.question_factory import create_question
 
 
 def test_question_is_abstract():
@@ -75,13 +76,49 @@ def test_short_answer_display(short_answer):
     assert short_answer.correct_answer == "Karachi / Karachi City"
 
 
-def test_sample_questions_have_unique_ids():
-    ids = [question.question_id for question in SAMPLE_QUESTIONS]
-    assert len(ids) == len(set(ids))
+@pytest.mark.parametrize("name", ["mcq", "true_false", "short_answer"])
+def test_factory_rebuilds_question_from_its_data(name, request):
+    question = request.getfixturevalue(name)
+    rebuilt = create_question(question.to_dict())
+    assert type(rebuilt) is type(question)
+    assert rebuilt.to_dict() == question.to_dict()
 
 
-@pytest.mark.parametrize("question", SAMPLE_QUESTIONS,
-                         ids=lambda question: question.question_id)
-def test_sample_questions_can_be_displayed(question):
-    assert question.text
-    assert question.correct_answer
+MCQ_DATA = {"id": "Q1", "type": "mcq", "text": "Pick", "topic": "Any",
+            "options": ["a", "b"], "correct_index": 0}
+
+
+@pytest.mark.parametrize("changes", [
+    {"id": None},
+    {"text": "   "},
+    {"text": 5},
+    {"topic": ""},
+    {"subject": ""},
+    {"difficulty": "extreme"},
+    {"explanation": None},
+    {"tags": "not a list"},
+    {"type": "essay"},
+    {"options": ["only one"]},
+    {"options": ["a", " "]},
+    {"options": [str(number) for number in range(27)]},
+    {"correct_index": -1},
+    {"correct_index": 2},
+    {"correct_index": True},
+    {"unknown_field": 1},
+    {"type": "true_false"},
+])
+def test_invalid_mcq_data_is_rejected(changes):
+    with pytest.raises(InvalidQuestionError):
+        create_question({**MCQ_DATA, **changes})
+
+
+@pytest.mark.parametrize("data", [
+    "not a dictionary",
+    {"id": "Q1", "type": "true_false", "text": "x", "topic": "y",
+     "is_true": "yes"},
+    {"id": "Q1", "type": "short_answer", "text": "x", "topic": "y",
+     "accepted_answers": []},
+])
+def test_other_invalid_data_is_rejected(data):
+    with pytest.raises(InvalidQuestionError):
+        create_question(data)

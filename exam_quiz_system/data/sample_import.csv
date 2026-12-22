@@ -1,0 +1,4 @@
+type,subject,topic,text,options,answer,difficulty,explanation,tags
+mcq,Software Construction,Testing,Which tool runs Python unit tests?,flake8|pytest|pip|git,B,easy,pytest finds and runs test functions.,tools
+true_false,Software Construction,Testing,"Regression testing checks that old, working features still work.",,True,medium,,
+short_answer,Software Construction,Testing,What do we call a test at the edge of a valid range?,,boundary test|boundary testing|boundary value test,medium,"For marks 0-100, test -1, 0, 100 and 101.",

@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Programming",
+    "topics": [
+      "Python"
+    ]
+  },
+  {
+    "name": "Software Construction",
+    "topics": [
+      "Design",
+      "Git",
+      "Code Quality",
+      "Classes and Objects",
+      "Abstraction and Polymorphism",
+      "Defensive Programming",
+      "Exception Handling"
+    ]
+  },
+  {
+    "name": "OOP",
+    "topics": [
+      "Pillars of OOP"
+    ]
+  }
+]

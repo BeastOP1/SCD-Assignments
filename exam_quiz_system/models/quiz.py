@@ -2,7 +2,7 @@
 
 from typing import List
 
-from exam_quiz_system.models.question import Question
+from models.question import Question
 
 
 class Quiz:

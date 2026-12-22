@@ -2,7 +2,7 @@
 
 from typing import List
 
-from exam_quiz_system.models.question import Question
+from models.question import Question
 
 
 def show(message: str = "") -> None:
@@ -17,6 +17,33 @@ def read_choice(prompt: str, valid_choices: List[str]) -> str:
         if choice in valid_choices:
             return choice
         show(f"Please enter one of: {', '.join(valid_choices)}")
+
+
+def read_text(prompt: str) -> str:
+    """Ask repeatedly until the user enters some text."""
+    while True:
+        text = input(prompt).strip()
+        if text:
+            return text
+        show("This cannot be empty.")
+
+
+def read_optional(prompt: str) -> str:
+    """Read text that may be left empty."""
+    return input(prompt).strip()
+
+
+def confirm(prompt: str) -> bool:
+    """Ask a yes/no question."""
+    return read_choice(f"{prompt} (y/n): ", ["y", "n"]) == "y"
+
+
+def choose(title: str, options: List[str]) -> int:
+    """Show a numbered list and return the index of the chosen item."""
+    show(title)
+    for number, option in enumerate(options, start=1):
+        show(f"{number}. {option}")
+    return read_number("Choose a number: ", 1, len(options)) - 1
 
 
 def read_number(prompt: str, minimum: int, maximum: int) -> int:

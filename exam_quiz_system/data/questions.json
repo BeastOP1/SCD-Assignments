@@ -1,0 +1,691 @@
+[
+  {
+    "id": "Q1",
+    "type": "mcq",
+    "text": "Which keyword defines a function in Python?",
+    "subject": "Programming",
+    "topic": "Python",
+    "difficulty": "easy",
+    "tags": [],
+    "explanation": "",
+    "options": [
+      "func",
+      "def",
+      "function",
+      "lambda"
+    ],
+    "correct_index": 1
+  },
+  {
+    "id": "Q2",
+    "type": "mcq",
+    "text": "Which data type stores key-value pairs?",
+    "subject": "Programming",
+    "topic": "Python",
+    "difficulty": "easy",
+    "tags": [],
+    "explanation": "",
+    "options": [
+      "list",
+      "tuple",
+      "dict",
+      "set"
+    ],
+    "correct_index": 2
+  },
+  {
+    "id": "Q3",
+    "type": "mcq",
+    "text": "What does the Single Responsibility Principle say?",
+    "subject": "Software Construction",
+    "topic": "Design",
+    "difficulty": "medium",
+    "tags": [],
+    "explanation": "",
+    "options": [
+      "A class should have one reason to change",
+      "A class should have one method",
+      "A program should have one class",
+      "A function should have one line"
+    ],
+    "correct_index": 0
+  },
+  {
+    "id": "Q4",
+    "type": "mcq",
+    "text": "Which Git command records staged changes?",
+    "subject": "Software Construction",
+    "topic": "Git",
+    "difficulty": "easy",
+    "tags": [],
+    "explanation": "",
+    "options": [
+      "git add",
+      "git push",
+      "git status",
+      "git commit"
+    ],
+    "correct_index": 3
+  },
+  {
+    "id": "Q5",
+    "type": "mcq",
+    "text": "What is refactoring?",
+    "subject": "Software Construction",
+    "topic": "Code Quality",
+    "difficulty": "medium",
+    "tags": [],
+    "explanation": "",
+    "options": [
+      "Adding new features",
+      "Rewriting a program from scratch",
+      "Improving code structure without changing behaviour",
+      "Fixing syntax errors"
+    ],
+    "correct_index": 2
+  },
+  {
+    "id": "Q6",
+    "type": "true_false",
+    "text": "An abstract class with abstract methods can be instantiated.",
+    "subject": "Software Construction",
+    "topic": "Design",
+    "difficulty": "medium",
+    "tags": [],
+    "explanation": "Python raises a TypeError until every abstract method is implemented.",
+    "is_true": false
+  },
+  {
+    "id": "Q7",
+    "type": "true_false",
+    "text": "A Python tuple can be changed after it is created.",
+    "subject": "Programming",
+    "topic": "Python",
+    "difficulty": "easy",
+    "tags": [],
+    "explanation": "Tuples are immutable; use a list instead.",
+    "is_true": false
+  },
+  {
+    "id": "Q8",
+    "type": "short_answer",
+    "text": "Which Python keyword raises an exception?",
+    "subject": "Programming",
+    "topic": "Python",
+    "difficulty": "medium",
+    "tags": [],
+    "explanation": "",
+    "accepted_answers": [
+      "raise"
+    ]
+  },
+  {
+    "id": "Q9",
+    "type": "short_answer",
+    "text": "What is the term for repeated code that should be removed?",
+    "subject": "Software Construction",
+    "topic": "Code Quality",
+    "difficulty": "medium",
+    "tags": [],
+    "explanation": "It breaks the DRY principle: Don't Repeat Yourself.",
+    "accepted_answers": [
+      "duplicate code",
+      "duplicated code",
+      "duplication"
+    ]
+  },
+  {
+    "id": "Q10",
+    "type": "mcq",
+    "text": "What are the four pillars of OOP?",
+    "subject": "OOP",
+    "topic": "Pillars of OOP",
+    "difficulty": "medium",
+    "tags": [],
+    "explanation": "There are four pillars of OOP Abstraction, Encapsulation, Inheritance, Polymorphism",
+    "options": [
+      "Abstraction",
+      "polymorphism",
+      "encapsulation + ineritance",
+      "all of the above"
+    ],
+    "correct_index": 3
+  },
+  {
+    "id": "Q11",
+    "type": "mcq",
+    "text": "What is an object in Python?",
+    "subject": "Software Construction",
+    "topic": "Classes and Objects",
+    "difficulty": "easy",
+    "tags": [
+      "week 5"
+    ],
+    "explanation": "One class can create many objects, each with its own state.",
+    "options": [
+      "A file that contains classes",
+      "One instance created from a class",
+      "A function inside a module",
+      "A list of methods"
+    ],
+    "correct_index": 1
+  },
+  {
+    "id": "Q12",
+    "type": "mcq",
+    "text": "What does __init__ do?",
+    "subject": "Software Construction",
+    "topic": "Classes and Objects",
+    "difficulty": "easy",
+    "tags": [
+      "week 5"
+    ],
+    "explanation": "It initializes an instance; it is not technically the method that creates it.",
+    "options": [
+      "Deletes an instance",
+      "Imports the class",
+      "Copies the class",
+      "Initializes a new instance"
+    ],
+    "correct_index": 3
+  },
+  {
+    "id": "Q13",
+    "type": "mcq",
+    "text": "In an instance method, what does self refer to?",
+    "subject": "Software Construction",
+    "topic": "Classes and Objects",
+    "difficulty": "easy",
+    "tags": [
+      "week 5"
+    ],
+    "explanation": "Python supplies the object the method was called on.",
+    "options": [
+      "The current instance",
+      "The parent class",
+      "The module",
+      "The return value"
+    ],
+    "correct_index": 0
+  },
+  {
+    "id": "Q14",
+    "type": "mcq",
+    "text": "Which of these most likely does NOT belong in a Student class?",
+    "subject": "Software Construction",
+    "topic": "Classes and Objects",
+    "difficulty": "medium",
+    "tags": [
+      "week 5"
+    ],
+    "explanation": "Email delivery changes for reasons unrelated to student data.",
+    "options": [
+      "Storing marks",
+      "Calculating the total",
+      "Sending email",
+      "Calculating the average"
+    ],
+    "correct_index": 2
+  },
+  {
+    "id": "Q15",
+    "type": "true_false",
+    "text": "self is a reserved keyword in Python.",
+    "subject": "Software Construction",
+    "topic": "Classes and Objects",
+    "difficulty": "medium",
+    "tags": [
+      "week 5"
+    ],
+    "explanation": "It is only a strong convention.",
+    "is_true": false
+  },
+  {
+    "id": "Q16",
+    "type": "true_false",
+    "text": "A leading underscore, as in _value, strictly prevents access from outside the class.",
+    "subject": "Software Construction",
+    "topic": "Classes and Objects",
+    "difficulty": "medium",
+    "tags": [
+      "week 5"
+    ],
+    "explanation": "It signals internal use, but Python does not enforce privacy.",
+    "is_true": false
+  },
+  {
+    "id": "Q17",
+    "type": "short_answer",
+    "text": "What is the term for data stored in an instance, such as self.name?",
+    "subject": "Software Construction",
+    "topic": "Classes and Objects",
+    "difficulty": "easy",
+    "tags": [
+      "week 5"
+    ],
+    "explanation": "Attributes hold data; methods define operations.",
+    "accepted_answers": [
+      "attribute",
+      "instance attribute",
+      "attributes",
+      "instance attributes"
+    ]
+  },
+  {
+    "id": "Q18",
+    "type": "short_answer",
+    "text": "Which OOP principle provides a deliberate boundary around state and operations?",
+    "subject": "Software Construction",
+    "topic": "Classes and Objects",
+    "difficulty": "medium",
+    "tags": [
+      "week 5"
+    ],
+    "explanation": "Other code uses the methods without knowing how data is stored.",
+    "accepted_answers": [
+      "encapsulation"
+    ]
+  },
+  {
+    "id": "Q19",
+    "type": "mcq",
+    "text": "What does abstraction do?",
+    "subject": "Software Construction",
+    "topic": "Abstraction and Polymorphism",
+    "difficulty": "easy",
+    "tags": [
+      "week 6"
+    ],
+    "explanation": "The caller depends on the interface, not the internals.",
+    "options": [
+      "Makes programs run faster",
+      "Removes all classes",
+      "Exposes useful operations and hides unnecessary details",
+      "Copies code between classes"
+    ],
+    "correct_index": 2
+  },
+  {
+    "id": "Q20",
+    "type": "mcq",
+    "text": "Which relationship does inheritance model?",
+    "subject": "Software Construction",
+    "topic": "Abstraction and Polymorphism",
+    "difficulty": "easy",
+    "tags": [
+      "week 6"
+    ],
+    "explanation": "EmailSender is a kind of NotificationSender.",
+    "options": [
+      "is-a",
+      "has-a",
+      "uses-a",
+      "part-of"
+    ],
+    "correct_index": 0
+  },
+  {
+    "id": "Q21",
+    "type": "mcq",
+    "text": "NotificationService receives a sender and calls sender.send(). What is this called?",
+    "subject": "Software Construction",
+    "topic": "Abstraction and Polymorphism",
+    "difficulty": "medium",
+    "tags": [
+      "week 6"
+    ],
+    "explanation": "The service has, or uses, a sender.",
+    "options": [
+      "Inheritance",
+      "Composition",
+      "Overloading",
+      "Recursion"
+    ],
+    "correct_index": 1
+  },
+  {
+    "id": "Q22",
+    "type": "mcq",
+    "text": "Which is a warning sign of poor object-oriented design?",
+    "subject": "Software Construction",
+    "topic": "Abstraction and Polymorphism",
+    "difficulty": "medium",
+    "tags": [
+      "week 6"
+    ],
+    "explanation": "Callers should use a common operation instead.",
+    "options": [
+      "Two classes sharing one operation",
+      "A service accepting a replaceable component",
+      "A subclass honouring the base contract",
+      "Repeated if/elif checks on concrete types"
+    ],
+    "correct_index": 3
+  },
+  {
+    "id": "Q23",
+    "type": "true_false",
+    "text": "In Python, polymorphism is only possible through inheritance.",
+    "subject": "Software Construction",
+    "topic": "Abstraction and Polymorphism",
+    "difficulty": "medium",
+    "tags": [
+      "week 6"
+    ],
+    "explanation": "Duck typing works with any object that has the needed method.",
+    "is_true": false
+  },
+  {
+    "id": "Q24",
+    "type": "true_false",
+    "text": "A derived class should be usable wherever its base class is expected.",
+    "subject": "Software Construction",
+    "topic": "Abstraction and Polymorphism",
+    "difficulty": "medium",
+    "tags": [
+      "week 6"
+    ],
+    "explanation": "It must honour the base class contract.",
+    "is_true": true
+  },
+  {
+    "id": "Q25",
+    "type": "short_answer",
+    "text": "What is it called when a derived class provides its own version of a base class method?",
+    "subject": "Software Construction",
+    "topic": "Abstraction and Polymorphism",
+    "difficulty": "medium",
+    "tags": [
+      "week 6"
+    ],
+    "explanation": "EmailSender overrides send() from NotificationSender.",
+    "accepted_answers": [
+      "method overriding",
+      "overriding"
+    ]
+  },
+  {
+    "id": "Q26",
+    "type": "short_answer",
+    "text": "What do we call different objects responding to the same operation in their own way?",
+    "subject": "Software Construction",
+    "topic": "Abstraction and Polymorphism",
+    "difficulty": "easy",
+    "tags": [
+      "week 6"
+    ],
+    "explanation": "The actual object decides which implementation runs.",
+    "accepted_answers": [
+      "polymorphism"
+    ]
+  },
+  {
+    "id": "Q27",
+    "type": "mcq",
+    "text": "What is the core principle of defensive programming?",
+    "subject": "Software Construction",
+    "topic": "Defensive Programming",
+    "difficulty": "easy",
+    "tags": [
+      "week 7"
+    ],
+    "explanation": "Do not assume that data is valid.",
+    "options": [
+      "Trust the user",
+      "Verify data before using it",
+      "Avoid using functions",
+      "Hide every error"
+    ],
+    "correct_index": 1
+  },
+  {
+    "id": "Q28",
+    "type": "mcq",
+    "text": "What is a precondition?",
+    "subject": "Software Construction",
+    "topic": "Defensive Programming",
+    "difficulty": "easy",
+    "tags": [
+      "week 7"
+    ],
+    "explanation": "A postcondition describes what must be true afterwards.",
+    "options": [
+      "What must be true after a function completes",
+      "A comment above a function",
+      "A test that always passes",
+      "What must be true before a function runs"
+    ],
+    "correct_index": 3
+  },
+  {
+    "id": "Q29",
+    "type": "mcq",
+    "text": "Marks from 0 to 100 are valid. Which set tests the boundaries best?",
+    "subject": "Software Construction",
+    "topic": "Defensive Programming",
+    "difficulty": "medium",
+    "tags": [
+      "week 7"
+    ],
+    "explanation": "Test at each limit and just outside it.",
+    "options": [
+      "-1, 0, 100, 101",
+      "10, 20, 30, 40",
+      "45, 50, 55, 60",
+      "1, 2, 3, 4"
+    ],
+    "correct_index": 0
+  },
+  {
+    "id": "Q30",
+    "type": "mcq",
+    "text": "Checking that a student ID follows the required pattern is which kind of validation?",
+    "subject": "Software Construction",
+    "topic": "Defensive Programming",
+    "difficulty": "medium",
+    "tags": [
+      "week 7"
+    ],
+    "explanation": "The four dimensions are range, type, presence and format.",
+    "options": [
+      "Range",
+      "Presence",
+      "Format",
+      "Type"
+    ],
+    "correct_index": 2
+  },
+  {
+    "id": "Q31",
+    "type": "true_false",
+    "text": "Assertions can be disabled by running Python with the -O option.",
+    "subject": "Software Construction",
+    "topic": "Defensive Programming",
+    "difficulty": "medium",
+    "tags": [
+      "week 7"
+    ],
+    "explanation": "This is one reason they must not replace input validation.",
+    "is_true": true
+  },
+  {
+    "id": "Q32",
+    "type": "true_false",
+    "text": "Assertions are the right tool for validating user input in production.",
+    "subject": "Software Construction",
+    "topic": "Defensive Programming",
+    "difficulty": "medium",
+    "tags": [
+      "week 7"
+    ],
+    "explanation": "Use input validation for external data and assertions for internal assumptions.",
+    "is_true": false
+  },
+  {
+    "id": "Q33",
+    "type": "short_answer",
+    "text": "Which exception does a failed assert statement raise?",
+    "subject": "Software Construction",
+    "topic": "Defensive Programming",
+    "difficulty": "easy",
+    "tags": [
+      "week 7"
+    ],
+    "explanation": "An optional message can explain what went wrong.",
+    "accepted_answers": [
+      "AssertionError",
+      "Assertion Error"
+    ]
+  },
+  {
+    "id": "Q34",
+    "type": "short_answer",
+    "text": "What do we call a condition that must be true after a function completes?",
+    "subject": "Software Construction",
+    "topic": "Defensive Programming",
+    "difficulty": "easy",
+    "tags": [
+      "week 7"
+    ],
+    "explanation": "For example, an average of valid marks is between 0 and 100.",
+    "accepted_answers": [
+      "postcondition",
+      "post-condition",
+      "post condition"
+    ]
+  },
+  {
+    "id": "Q35",
+    "type": "mcq",
+    "text": "Which exception does float('absent') raise?",
+    "subject": "Software Construction",
+    "topic": "Exception Handling",
+    "difficulty": "easy",
+    "tags": [
+      "week 8"
+    ],
+    "explanation": "The type is suitable, but the value is not.",
+    "options": [
+      "TypeError",
+      "KeyError",
+      "ValueError",
+      "IndexError"
+    ],
+    "correct_index": 2
+  },
+  {
+    "id": "Q36",
+    "type": "mcq",
+    "text": "When does the else block of a try statement run?",
+    "subject": "Software Construction",
+    "topic": "Exception Handling",
+    "difficulty": "medium",
+    "tags": [
+      "week 8"
+    ],
+    "explanation": "The finally block runs either way.",
+    "options": [
+      "Only when no exception occurs in the try block",
+      "Only after an exception",
+      "Always",
+      "Never"
+    ],
+    "correct_index": 0
+  },
+  {
+    "id": "Q37",
+    "type": "mcq",
+    "text": "Why should you avoid a bare except?",
+    "subject": "Software Construction",
+    "topic": "Exception Handling",
+    "difficulty": "medium",
+    "tags": [
+      "week 8"
+    ],
+    "explanation": "Catch the specific exceptions you expect.",
+    "options": [
+      "It is a syntax error",
+      "It can hide programming defects",
+      "It only catches ValueError",
+      "It makes the program slower"
+    ],
+    "correct_index": 1
+  },
+  {
+    "id": "Q38",
+    "type": "mcq",
+    "text": "In a layered application, who should decide how an error is shown to the user?",
+    "subject": "Software Construction",
+    "topic": "Exception Handling",
+    "difficulty": "medium",
+    "tags": [
+      "week 8"
+    ],
+    "explanation": "The service raises; the interface decides how to present.",
+    "options": [
+      "The data model",
+      "The Python interpreter",
+      "The storage file",
+      "The interface layer"
+    ],
+    "correct_index": 3
+  },
+  {
+    "id": "Q39",
+    "type": "true_false",
+    "text": "If the current function has no matching handler, the exception propagates to the caller.",
+    "subject": "Software Construction",
+    "topic": "Exception Handling",
+    "difficulty": "easy",
+    "tags": [
+      "week 8"
+    ],
+    "explanation": "It moves up the call stack until a handler is found.",
+    "is_true": true
+  },
+  {
+    "id": "Q40",
+    "type": "true_false",
+    "text": "Exception handling replaces the need for input validation.",
+    "subject": "Software Construction",
+    "topic": "Exception Handling",
+    "difficulty": "easy",
+    "tags": [
+      "week 8"
+    ],
+    "explanation": "The two complement each other.",
+    "is_true": false
+  },
+  {
+    "id": "Q41",
+    "type": "short_answer",
+    "text": "Which block runs whether or not an exception occurs?",
+    "subject": "Software Construction",
+    "topic": "Exception Handling",
+    "difficulty": "easy",
+    "tags": [
+      "week 8"
+    ],
+    "explanation": "It is useful for cleanup.",
+    "accepted_answers": [
+      "finally",
+      "finally block"
+    ]
+  },
+  {
+    "id": "Q42",
+    "type": "short_answer",
+    "text": "Which built-in exception is raised when a file to be opened does not exist?",
+    "subject": "Software Construction",
+    "topic": "Exception Handling",
+    "difficulty": "medium",
+    "tags": [
+      "week 8"
+    ],
+    "explanation": "Catch it where the application can inform the user or recover.",
+    "accepted_answers": [
+      "FileNotFoundError",
+      "File Not Found Error"
+    ]
+  }
+]
